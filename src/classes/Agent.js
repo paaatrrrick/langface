@@ -4,6 +4,7 @@ if (process.env.NODE_ENV !== "production") {
 const Wordpress = require("./BlogSites/Wordpress");
 const Blogger = require("./BlogSites/Blogger");
 const Html = require("./BlogSites/Html");
+const Ghost = require("./BlogSites/Ghost");
 const { LongTailResearcher } = require("./LongTailResearcher");
 const AgentDB = require("../mongo/agent");
 const DemoAgentDB = require("../mongo/demoAgent");;
@@ -81,7 +82,7 @@ class Agent {
                     await this.sendData({ type: "ending", config: "Ran out of keywords" });
                     return;
                 }
-                const BlogAgent = this.version === "blogger" ? Blogger : this.version === "html" ? Html : Wordpress;
+                const BlogAgent = this.version === "blogger" ? Blogger : this.version === "ghost" ? Ghost : this.version === "html" ? Html : Wordpress;
                 const blogSite = new BlogAgent(
                     blueprint, this.jwt, this.blogID, this.sendData, 
                     this.totalPostsToMake, this.summaries, i, 
@@ -125,7 +126,7 @@ class Agent {
             await this.sendData({ type: "ending", config: "Ran out of keywords" });
             return;
         }
-        const BlogAgent = this.version === "blogger" ? Blogger : this.version === "html" ? Html : Wordpress;
+        const BlogAgent = this.version === "blogger" ? Blogger : this.version === "ghost" ? Ghost : this.version === "html" ? Html : Wordpress;
         const blogSite = new BlogAgent(blueprint, this.jwt, this.blogID, this.sendData, this.totalPostsToMake, this.summaries, i, this.draft, undefined, this.demo, this.businessData, this.version, this.includeAIImages);
         var result = await blogSite.run();
         this.summaries.push({summary: blueprint.headers, url: result.url});

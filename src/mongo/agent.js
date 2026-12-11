@@ -61,7 +61,7 @@ const AgentSchema = new Schema({
     },
     version: {
       type: String,
-      enum: ['blogger', 'wordpress', 'html'],
+      enum: ['blogger', 'wordpress', 'ghost', 'html'],
     },
     postsLeftToday: {
       type: Number,
