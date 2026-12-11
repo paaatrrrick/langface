@@ -47,7 +47,7 @@ basicRoutes.post("/launchAgent", asyncMiddleware(async (req, res) => {
     // get agent data
     var {blogID, businessData, version, loops, daysLeft, userAuthToken, demo, blogMongoID, draft = false, includeAIImages} = req.body;
     const blogJwt = req.body.jwt;
-    if (version !== "blogger" && version !== "wordpress") {
+    if (version !== "blogger" && version !== "wordpress" && version !== "ghost") {
       version = "html";
     }
     var userID;
